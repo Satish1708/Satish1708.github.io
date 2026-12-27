@@ -4,24 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>G Satish Kumar Portfolio</title>
-<meta name="claude:search" content="An illustrated, playful one-page portfolio where a road winds through snowy mountains, beaches, forests and landmarks of places he has visited. Stops along the road mark career milestones and open short stories; the road runs on to a signpost whose destination role keeps changing, and the skills shown below change with it. Similar to a career journey map, interactive resume or road-trip themed personal site.">
+<meta name="description" content="Satish Kumar G: engineering lead with product ownership. Five case studies on deciding what to build and fixing what goes wrong.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Caveat:wght@600&display=swap">
 <style>
-/* VOICE happy, sincere, to the point
-   IDEA a road trip: the road so far has stops (his work), it runs on to a signpost whose destination keeps changing, and the kit for the trip (skills) changes with it
-   PICTURE the full-width illustrated landscape with the winding road, stop pins, a little scooter driving it, and the signpost
-   COLOUR sky blue, forest green hills, sunshine yellow, cricket-ball red, sea blue
-   TYPE Fredoka 600 + Nunito Sans, Caveat for small notes
-   LAYOUT laptop: title over the scene, skills board under it, stories below. Phone: scene, then a stop list, then the board */
-:root{color-scheme:dark;--bg:#141d30;--card:#1d2b41;--ink:#eef2f7;--muted:#aebbcc;--green:#f4c56d;--sun:#f4c56d;--red:#ef6b5b;--blue:#6497b2;--line:#2c3c55;--tint:#22334c;--sky1:#12192b;--sky2:#1d2c42}
-
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
 h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(34px,5.4vw,60px)}
 h2{font-size:clamp(28px,3.6vw,40px)}
@@ -32,16 +23,11 @@ p{margin:0}
 .muted{color:var(--muted)}
 .hand{font-family:Caveat,cursive;font-size:clamp(21px,2.2vw,26px);color:var(--green);line-height:1.2}
 .pv{background:var(--sun);color:#3a2a00;font-size:14px;text-align:center;padding:8px 16px;font-weight:600}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:24px;background:var(--green);color:#1b1505;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px;font-family:inherit}
 .btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-/* world */
-.world{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
 .head{position:relative;z-index:2;text-align:center;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;display:grid;gap:12px;justify-items:center}
 .head .hi{font:600 clamp(20px,2.2vw,26px) Fredoka,sans-serif;color:#fff;margin:0}
-.head h1{color:#fff;font-weight:700}.head h1 em{font-style:normal;color:#f4c56d}
-.head p.lede{max-width:52ch;font-size:clamp(16px,1.8vw,20px);color:#d3dbe6}
+.head h1{color:#fff;font-weight:700}
 .scene{display:block;width:100%;height:auto;margin-top:0}
-@media(max-width:700px){.scene{margin-top:12px}}
 .lbl{font:600 24px Fredoka,sans-serif;fill:#fff;paint-order:stroke;stroke:#12192b;stroke-width:7px;stroke-linejoin:round}
 .yr{font:600 18px "Nunito Sans",sans-serif;fill:#f4c56d;paint-order:stroke;stroke:#12192b;stroke-width:6px}
 .pin{cursor:pointer}
@@ -49,122 +35,68 @@ p{margin:0}
 .pin:focus{outline:none}
 .pin .yr{opacity:0;transition:opacity .2s}
 .pin:hover .yr,.pin:focus-visible .yr{opacity:1}
-.place{opacity:0;transition:opacity .3s}
 #scene:hover .place{opacity:1}
 .pin:focus-visible circle.o{stroke:#fff;stroke-width:4}
-.place{font:600 17px "Nunito Sans",sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#12192b;stroke-width:5px;stroke-linejoin:round}
+.place{opacity:0;transition:opacity .3s;font:600 17px "Nunito Sans",sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#12192b;stroke-width:5px;stroke-linejoin:round}
 .place.next{fill:#f4c56d;font-size:19px}
 .signtxt{font:700 34px Fredoka,sans-serif;fill:#2a1d05}
-@media(max-width:700px){.lbl,.yr,.place{display:none}.place{font:600 17px "Nunito Sans",sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#12192b;stroke-width:5px;stroke-linejoin:round}
-.place.next{fill:#f4c56d;font-size:19px}
-.signtxt{font-size:42px}}
-.stoplist{display:none;list-style:none;margin:0;padding:12px max(5vw,16px) 22px;gap:8px;background:var(--tint)}
-.stoplist a{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-decoration:none;background:var(--card);border-radius:14px;padding:10px 12px}
-.stoplist b{width:28px;height:28px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:14px;color:#3a2a00}
-@media(max-width:700px){.stoplist{display:grid}}
-/* skills board */
-.board{background:#1a263b;color:#fff;border-block:1px solid var(--line)}
 .board .in{display:grid;gap:22px}
-@media(min-width:900px){.board .in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
-.dest{font:600 clamp(30px,4vw,46px)/1.05 Fredoka,sans-serif;color:var(--sun);min-height:1.1em}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.roles button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
-.roles button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2a1d05}
-.play{font:600 14px "Nunito Sans",sans-serif;background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;margin-top:10px;padding:6px 0;min-height:44px}
-.why{margin-top:10px;font-size:16px;opacity:.95;max-width:46ch}
 .kit{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-.kit div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;display:grid;gap:2px;animation:pop .35s ease both}
-.kit b{font:600 18px Fredoka,sans-serif;color:#fff}
-.kit span{font-size:14px;opacity:.92}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
-/* stories */
 .stories{display:grid;gap:clamp(22px,3vw,36px)}
-.story{background:var(--card);border-radius:24px;padding:clamp(22px,3.2vw,42px);display:grid;gap:18px;box-shadow:0 2px 0 var(--line)}
-.tag{display:inline-flex;gap:8px;align-items:center;justify-self:start;font-weight:700;font-size:14px;color:var(--green);background:var(--tint);border-radius:14px;padding:4px 12px}
-.tag i{width:22px;height:22px;border-radius:50%;background:var(--sun);color:#3a2a00;font-style:normal;display:grid;place-items:center;font-size:12px}
 .twin{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .box{border-radius:16px;padding:16px 18px;display:grid;gap:8px;align-content:start}
 .fix{background:color-mix(in srgb,var(--sun) 14%,var(--card))}
 .dec{background:var(--tint)}
-.box b.l{font:600 18px Fredoka,sans-serif}
 .box ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .no{color:var(--muted);font-size:15px}
 .no s{text-decoration-color:var(--red);text-decoration-thickness:3px}
-.nums{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
-.num{border:2px solid var(--line);border-radius:16px;padding:12px 16px}
-.num strong{display:block;font:600 clamp(21px,2.3vw,26px)/1.1 Fredoka,sans-serif;color:var(--green)}
-.num span{font-size:14px;color:var(--muted)}
 .need{outline:2px dashed var(--green);outline-offset:3px;border-radius:8px}
 .chip{display:inline-block;font-size:13px;padding:1px 9px;border-radius:12px;border:1px dashed var(--green);color:var(--green);font-weight:700;white-space:nowrap}
-.quote{border-left:5px solid var(--sun);padding-left:16px}
-details{border:2px dashed var(--line);border-radius:14px;padding:12px 16px}
 summary{cursor:pointer;font-weight:700}
 details ul{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:16px}
-/* off + contact */
 .off{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:20px}
-.oc{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:4px;box-shadow:0 2px 0 var(--line)}
 .oc strong{font:600 20px Fredoka,sans-serif}
-.contact{background:var(--sun);color:#2c2100}
 .contact .hand{color:#5a3d00}
 .contact .btn.alt{color:#2c2100;box-shadow:inset 0 0 0 2px #2c2100}
-footer{font-size:14px;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kit div{animation:none}}
-@media print{.pv,.roles,.play,.scene,.stoplist{display:none!important}body{background:#fff;color:#000}.board{background:#fff;color:#000}.story{break-inside:avoid-page}details>*{display:block}}
-
-/* refined dark system (27 Dec) */
-:root{--bg:#0B1320;--card:#121D30;--card2:#18263D;--ink:#F1F5F9;--muted:#9FB0C7;--green:#EAB356;--sun:#EAB356;--on:#0B1320;--line:rgba(148,163,184,.16);--tint:#18263D;--sky1:#0B1320;--sky2:#0B1320;--pill:#334155;--soft:#CBD5E1}
-.head h1 em{color:var(--sun)}
-.head p.lede{color:var(--muted)}
-.btn{color:var(--on)}
+.head h1 em{font-style:normal;color:var(--sun)}
+.head p.lede{max-width:52ch;font-size:clamp(16px,1.8vw,20px);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:24px;background:var(--green);text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px;font-family:inherit;color:var(--on)}
 .btn.alt,.contact .btn.alt{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--pill)}
-.btn.alt:hover{color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}
 .kicker{font:700 13px/1.4 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .board{background:var(--bg);color:var(--ink);border-block:1px solid var(--line)}
-.dest{color:var(--sun)}
-.why{color:var(--muted);opacity:1}
-.roles button{background:var(--card);border:1px solid var(--pill);color:var(--soft);box-shadow:none}
+.dest{font:600 clamp(30px,4vw,46px)/1.05 Fredoka,sans-serif;min-height:1.1em;color:var(--sun)}
+.why{margin-top:10px;font-size:16px;max-width:46ch;color:var(--muted);opacity:1}
+.roles button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;cursor:pointer;background:var(--card);border:1px solid var(--pill);color:var(--soft);box-shadow:none}
 .roles button:hover{border-color:var(--soft)}
 .roles button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--on);font-weight:800}
-.play{color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--pill);transition:color .2s,text-decoration-color .2s}
+.play{font:600 14px "Nunito Sans",sans-serif;background:none;border:0;cursor:pointer;margin-top:10px;padding:6px 0;min-height:44px;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--pill);transition:color .2s,text-decoration-color .2s}
 .play:hover{color:var(--sun);text-decoration-color:var(--sun)}
-.kit div{background:var(--card);border:1px solid var(--line)}
-.kit b{color:var(--ink)}.kit span{color:var(--muted);opacity:1}
-.story{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.story{border-radius:24px;padding:clamp(22px,3.2vw,42px);display:grid;gap:18px;background:var(--card);border:1px solid var(--line);box-shadow:none}
 .box,.fix,.dec{background:var(--card);border:1px solid var(--line)}
-.box b.l{color:var(--ink)}
-.tag{background:var(--card2);color:var(--soft)}
-.tag i{background:var(--sun);color:var(--on)}
-.num{border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:12px;background:var(--card)}
-.num strong{color:var(--sun)}
-.num span{color:#B6C4D6}
-.quote{border-left:3px solid var(--sun);color:var(--soft)}
-details{border:1px solid var(--line);background:var(--card)}
+.box b.l{font:600 18px Fredoka,sans-serif;color:var(--ink)}
+.tag{display:inline-flex;gap:8px;align-items:center;justify-self:start;font-weight:700;font-size:14px;border-radius:14px;padding:4px 12px;background:var(--card2);color:var(--soft)}
+.tag i{width:22px;height:22px;border-radius:50%;font-style:normal;display:grid;place-items:center;font-size:12px;background:var(--sun);color:var(--on)}
+details{border-radius:14px;padding:12px 16px;border:1px solid var(--line);background:var(--card)}
 .reflect{font-style:italic;color:var(--soft);font-size:16px;line-height:1.55}
 .reflect b{font-style:normal;color:var(--sun);font-weight:700;margin-right:6px}
-.oc{background:var(--card);border:1px solid var(--line);box-shadow:none}
-.stoplist{background:var(--bg)}
-.stoplist a{background:var(--card);border:1px solid var(--line)}
-.stoplist b{color:var(--on)}
+.oc{border-radius:18px;padding:16px;display:grid;gap:4px;background:var(--card);border:1px solid var(--line);box-shadow:none}
+.stoplist a{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-decoration:none;border-radius:14px;padding:10px 12px;background:var(--card);border:1px solid var(--line)}
+.stoplist b{width:28px;height:28px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:14px;color:var(--on)}
 .contact{background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
-footer{color:var(--muted)}
-
-/* audit upgrade (27 Dec) */
-:root{--bg:#09111E;--card:#132036;--card2:#1A2B47;--ink:#F8FAFC;--muted:#B3C2D6;--green:#F5B942;--sun:#F5B942;--on:#09111E;--sky:#60A5FA;--line:rgba(148,163,184,.22);--tint:#1A2B47;--sky1:#09111E;--sky2:#09111E;--pill:#3B4A63;--soft:#D5DEEA}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+footer{font-size:14px;color:var(--muted)}
+a:focus-visible,button:focus-visible{border-radius:8px;outline:3px solid var(--sky);outline-offset:3px}
 .btn.alt:hover{color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky)}
-.kit b{color:var(--ink);font-size:18px}.kit span{color:var(--muted);font-size:15px}
-.kit div{background:var(--card)}
+.kit b{font:600 18px Fredoka,sans-serif;color:var(--ink);font-size:18px}
+.kit span{opacity:1;color:var(--muted);font-size:15px}
+.kit div{border-radius:14px;padding:12px 14px;display:grid;gap:2px;animation:pop .35s ease both;border:1px solid var(--line);background:var(--card)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:-8px}
 .meta span+span::before{content:"•";margin-right:14px;color:var(--pill)}
 .meta b{color:var(--ink);font-weight:700}
 .sec{font:700 13px/1.4 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:-8px}
-.quote{border-left:3px solid var(--sun);background:var(--card2);border-radius:0 12px 12px 0;padding:12px 16px;display:grid;gap:6px}
+.quote{padding-left:16px;color:var(--soft);border-left:3px solid var(--sun);background:var(--card2);border-radius:0 12px 12px 0;padding:12px 16px;display:grid;gap:6px}
 .quote .sec{margin:0}
-.nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:760px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.num{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--sun);border-left-width:1px;border-left-color:var(--line);border-radius:12px;padding:14px 16px}
-.num strong{color:var(--ink);font:700 clamp(19px,2.2vw,25px)/1.15 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums}
-.num span{color:var(--muted);font-size:14px;line-height:1.35;display:block;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .retro{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:14px 18px;display:grid;gap:6px}
 .retro span{font:700 12px/1.4 "Nunito Sans",sans-serif;letter-spacing:.12em;color:var(--muted)}
 .retro p{font-style:italic;color:var(--ink);font-size:16px}
@@ -183,32 +115,34 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 .snav button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--pill);background:transparent;color:var(--soft);font:700 14px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap}
 .snav button:hover:not(:disabled){border-color:var(--sky);color:var(--ink)}
 .snav button:disabled{opacity:.4;cursor:default}
+.num{border-left:3px solid var(--sun);border-left-width:1px;border-left-color:var(--line);border-radius:12px;padding:14px 16px;background:var(--sun);border:0;border-top:0}
+.num strong{display:block;font:700 clamp(19px,2.2vw,25px)/1.15 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums;color:#0B1A33}
+.num span{font-size:14px;line-height:1.35;display:block;margin-top:4px;color:#2B3A55;font-weight:600}
+.head .role{font:700 13px/1.4 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.proof{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:980px;width:100%}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.cta .btn{min-height:46px}
+:root{color-scheme:dark;--red:#ef6b5b;--blue:#6497b2;--bg:#09111E;--card:#132036;--card2:#1A2B47;--ink:#F8FAFC;--muted:#B3C2D6;--green:#F5B942;--sun:#F5B942;--on:#09111E;--sky:#60A5FA;--line:rgba(148,163,184,.22);--tint:#1A2B47;--pill:#3B4A63;--soft:#D5DEEA;--sky1:#09111E;--sky2:#15243d}
+.world{position:relative;overflow:hidden;background:linear-gradient(180deg,#09111E 0%,#0d1829 45%,#15243d 100%)}
+.world::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.stoplist{display:none;list-style:none;margin:0;padding:12px max(5vw,16px) 22px;gap:8px;background:var(--bg);position:relative;z-index:1}
+.proof li{border-radius:12px;padding:10px 12px;text-align:left;background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--sun)}
+.proof b{display:block;font:700 clamp(17px,1.9vw,21px)/1.15 "Nunito Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--sun)}
+.proof span{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;font-weight:600;color:var(--muted)}
+.box.fix{border-left:3px solid #4B5B76}.box.dec{border-left:3px solid #8FA3BF}.box.stk{border-left:3px solid var(--sun)}
+@media(max-width:700px){.scene{margin-top:12px}}
+@media(max-width:700px){.signtxt{font-size:42px}.lbl,.yr,.place{display:none}}
+@media(max-width:700px){.stoplist{display:grid}}
+@media(min-width:900px){.board .in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kit div{animation:none}}
+@media print{.pv,.roles,.play,.scene,.stoplist{display:none!important}body{background:#fff;color:#000}.board{background:#fff;color:#000}.story{break-inside:avoid-page}details>*{display:block}}
+@media(min-width:760px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.meta{flex-direction:column;gap:2px}.meta span+span::before{content:none}}
 @media(max-width:480px){.snav .st span{display:none}.snav{gap:6px;padding-left:14px}}
 @media(prefers-reduced-motion:reduce){.snav{transition:none}}
 @media print{.snav,.motion{display:none!important}}
-.num{background:var(--sun);border:0;border-top:0}
-.num strong{color:#0B1A33}
-.num span{color:#2B3A55;font-weight:600}
-
-/* hiring-manager pass (27 Dec) */
-.head .role{font:700 13px/1.4 "Nunito Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
-.proof{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));max-width:980px;width:100%}
 @media(max-width:860px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.proof li{background:var(--sun);border-radius:12px;padding:10px 12px;text-align:left}
-.proof b{display:block;font:700 clamp(17px,1.9vw,21px)/1.15 "Nunito Sans",sans-serif;color:#0B1A33;font-variant-numeric:tabular-nums}
-.proof span{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;color:#2B3A55;font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
-.cta .btn{min-height:46px}
-
-/* colour audit (27 Dec) */
-:root{--sky1:#09111E;--sky2:#15243d}
-.world{background:linear-gradient(180deg,#09111E 0%,#0d1829 45%,#15243d 100%)}
-.world::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.stoplist{position:relative;z-index:1}
-.proof li{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--sun)}
-.proof b{color:var(--sun)}
-.proof span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -226,7 +160,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
       <li><b>60% faster repairs</b><span>Observability for field operations</span></li>
       <li><b>Team of up to 10</b><span>About 6 of them hired by me</span></li>
     </ul>
-    <div class="cta"><a class="btn" href="G_Satish_Kumar_Resume_India_Technical_PM.pdf" download="G_Satish_Kumar_Resume.pdf">Download resume</a><a class="btn alt" href="mailto:satishcareer17@gmail.com">Email me</a><a class="btn alt" href="#s5">See the 5 stops ↓</a></div>
+    <div class="cta"><a class="btn" href="G_Satish_Kumar_Resume_India_Technical_PM.pdf" download="G_Satish_Kumar_Resume.pdf">Download resume</a><a class="btn alt" href="mailto:satishcareer17@gmail.com">Email me</a><a class="btn alt" href="#stops">See the 5 stops ↓</a></div>
   </div>
   <svg class="scene" id="scene" viewBox="0 0 1440 640" role="img" aria-label="A road through a landscape of places visited: a beach with the Golden Gate bridge, Bali, London, Edinburgh, Dubai, snowy mountains of Kashmir and Arunachal, a Meghalaya waterfall, Assam tea gardens and next Switzerland, with five stops and a signpost">
     <defs><radialGradient id="glow"><stop offset=".55" stop-color="#f0a844" stop-opacity=".35"/><stop offset="1" stop-color="#f0a844" stop-opacity="0"/></radialGradient></defs><circle cx="600" cy="90" r="80" fill="url(#glow)"/><circle cx="600" cy="90" r="40" fill="#f0a844"/>
@@ -290,7 +224,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
     <g transform="translate(1360 250)">
       <rect x="-5" y="-150" width="10" height="160" fill="#8a6a45"/>
       <path d="M-330-160H40l26 28-26 28H-330Z" fill="#f4bd60" stroke="#8a5a14" stroke-width="3"/>
-      <g transform="translate(-145 -186)"><rect x="-70" y="-20" width="140" height="34" rx="17" fill="#ffedc5" stroke="#8a5a14" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="20" fill="#2a1d05">Next stop</text></g>
+      <g transform="translate(-145 -186)"><rect x="-70" y="-20" width="140" height="34" rx="17" fill="#ffedc5" stroke="#8a5a14" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-weight="600" font-size="20" fill="#2a1d05">Next stop</text></g>
       <text id="signtxt" class="signtxt" x="-145" y="-120" text-anchor="middle">Product Manager</text>
     </g>
     <g id="pins"></g>
@@ -314,7 +248,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 
 <section class="band">
   <div class="in stories">
-    <h2>The stops so far</h2>
+    <h2 id="stops">The stops so far</h2>
     <p class="muted" style="margin-top:-12px">Newest first.</p>
 
     <article class="story" id="s5">
@@ -412,7 +346,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
       <p class="meta"><span><b>Role</b> Senior Software Engineer, Wipro</span><span><b>Scope</b> Apple order emails, 170 countries</span><span><b>Key metric</b> About 10 email types</span></p>
       <div class="twin">
         <div class="box fix"><b class="l">Context</b><p>The transactional emails that go out as an order is processed: shipping, order confirmation, cancellation, pickup and invoices, in 170 countries. My focus was keeping them lightweight and safe. I also moved the legacy email system to a new one, worldwide, including for new product launch events.</p></div>
-        <div class="box dec"><b class="l">Stakeholders</b><p>The marketing communications and email design teams, many times. A small update could change an email's whole pattern and affect the live business, so I pushed for control over changes. I worked out how much transactional detail belongs in an email and what confuses customers, and showed how upstream and downstream systems use the data.</p></div>
+        <div class="box stk"><b class="l">Stakeholders</b><p>The marketing communications and email design teams, many times. A small update could change an email's whole pattern and affect the live business, so I pushed for control over changes. I worked out how much transactional detail belongs in an email and what confuses customers, and showed how upstream and downstream systems use the data.</p></div>
       </div>
       <p class="sec">Results</p>
       <div class="nums">
@@ -421,7 +355,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
         <div class="num"><strong>4 engineers hired</strong><span>OAuth and SAML, hands on</span></div>
       </div>
     </article>
-    <div class="endcta"><p>That's the road so far. Want to talk about the next stop?</p><div><a class="btn" href="mailto:satishcareer17@gmail.com">Email</a><a class="btn alt" href="https://linkedin.com/in/satish-kumar-g-b57b1799">LinkedIn</a><a class="btn alt" href="G_Satish_Kumar_Resume_India_Technical_PM.pdf" download="G_Satish_Kumar_Resume.pdf">Download resume</a></div></div>
+    <div class="endcta"><p>That's the road so far. Want to talk about the next stop?</p><div><a class="btn" href="mailto:satishcareer17@gmail.com">Email</a><a class="btn alt" href="https://linkedin.com/in/satish-kumar-g-b57b1799" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn alt" href="G_Satish_Kumar_Resume_India_Technical_PM.pdf" download="G_Satish_Kumar_Resume.pdf">Download resume</a></div></div>
   </div>
   <nav class="snav" id="snav" aria-label="Case study navigation"><button type="button" id="sprev">‹ Previous</button><p class="st" id="sst" aria-live="polite"><b>Story 1 of 5</b><span></span></p><button type="button" id="snext">Next stop ›</button><span class="bar"><i id="sbar"></i></span></nav>
 </section>
@@ -442,8 +376,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
   <div class="in">
     <h2>Got something that needs deciding or fixing?</h2>
     <p class="muted" style="margin-top:8px">Let's talk. Short and honest.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn" href="mailto:satishcareer17@gmail.com">Email me</a><a class="btn alt" href="https://linkedin.com/in/satish-kumar-g-b57b1799">LinkedIn</a><a class="btn alt" href="https://medium.com/@satishcareer17">Medium</a></div>
-    <p class="muted" style="margin-top:12px;font-size:15px">satishcareer17@gmail.com</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><a class="btn" href="mailto:satishcareer17@gmail.com">Email me</a><a class="btn alt" href="https://linkedin.com/in/satish-kumar-g-b57b1799" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn alt" href="https://medium.com/@satishcareer17" target="_blank" rel="noopener noreferrer">Medium</a></div>
+    <p class="muted" style="margin-top:12px;font-size:15px"><a href="mailto:satishcareer17@gmail.com">satishcareer17@gmail.com</a></p>
   </div>
 </section>
 <footer class="band" style="padding-block:20px"><div class="in">Figures are from my own work records. Employer and customer names are left out where they aren't mine to share. v1.0.</div></footer>
@@ -517,6 +451,7 @@ const start=()=>{stop(true);timer=setInterval(()=>show((cur+1)%roles.length),400
 const stop=quiet=>{clearInterval(timer);timer=null;if(quiet===true)return;mico.textContent='▶';mtxt.textContent='Resume motion';play.setAttribute('aria-pressed','true');window.motionOff=true;window.freezeCar&&window.freezeCar()};
 rb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);stop()});
 play.addEventListener('click',()=>timer?stop():start());
+{const bd=document.querySelector('.board');let held=false;bd.addEventListener('focusin',e=>{if(timer&&e.target!==play){clearInterval(timer);timer=null;held=true}});bd.addEventListener('focusout',e=>{if(held&&!bd.contains(e.relatedTarget)){held=false;start()}})}
 show(0);if(!reduce)start();else stop();
 }
 
@@ -524,7 +459,7 @@ show(0);if(!reduce)start();else stop();
 const set=k=>{i=k;st.innerHTML='<b>Story '+(k+1)+' of '+arts.length+'</b><span> · '+names[k]+'</span>';pv.disabled=k===0;nx.disabled=k===arts.length-1;bar.style.width=((k+1)/arts.length*100)+'%'};
 const go=k=>arts[k].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 pv.addEventListener('click',()=>i>0&&go(i-1));nx.addEventListener('click',()=>i<arts.length-1&&go(i+1));
-arts.forEach(a=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(arts.indexOf(e.target))}),{rootMargin:'-45% 0px -50% 0px'}).observe(a));
+let tick=false;const pick=()=>{tick=false;const y=innerHeight*.45;let k=0;arts.forEach((el,j)=>{if(el.getBoundingClientRect().top<=y)k=j});if(k!==i)set(k)};addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(pick)}},{passive:true});
 const zone=new IntersectionObserver(es=>es.forEach(e=>nav.classList.toggle('on',e.isIntersecting)),{rootMargin:'-20% 0px -60% 0px'});zone.observe(document.querySelector('.stories'));set(0)}
 </script>
 </body>
